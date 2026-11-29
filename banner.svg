@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="raiedition - AI automation, agents, LLM tooling">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace; }
+      .rise   { opacity: 0; animation: rise 1.4s cubic-bezier(.22,1,.36,1) forwards; }
+      .d1 { animation-delay: .15s; } .d2 { animation-delay: .45s; } .d3 { animation-delay: .75s; } .d4 { animation-delay: 1s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      .sweep { animation: sweep 6s cubic-bezier(.45,0,.2,1) 1.2s infinite; }
+      @keyframes sweep { 0% { transform: translateX(-520px) skewX(-20deg); } 55%, 100% { transform: translateX(1500px) skewX(-20deg); } }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+      .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; }
+      @keyframes ring { 0% { opacity: .6; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+      .spark { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 5s cubic-bezier(.65,0,.35,1) 1s infinite; }
+      @keyframes draw { 0% { stroke-dashoffset: 520; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -520; } }
+      .bar { transform-box: fill-box; transform-origin: bottom; animation: eq 2.8s ease-in-out infinite; }
+      @keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+      .scan { animation: scan 7s linear infinite; }
+      @keyframes scan { from { transform: translateY(-40px); } to { transform: translateY(400px); } }
+    </style>
+
+    <!-- matte paper grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0"/>
+    </filter>
+
+    <!-- embossed, raised white -->
+    <filter id="emboss" x="-10%" y="-40%" width="120%" height="180%">
+      <feDropShadow dx="7" dy="9" stdDeviation="8" flood-color="#9aa1ad" flood-opacity="0.55"/>
+      <feDropShadow dx="-5" dy="-6" stdDeviation="5" flood-color="#ffffff" flood-opacity="1"/>
+    </filter>
+    <filter id="embossSm" x="-10%" y="-60%" width="120%" height="220%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#9aa1ad" flood-opacity="0.5"/>
+      <feDropShadow dx="-2" dy="-2" stdDeviation="1.5" flood-color="#ffffff" flood-opacity="1"/>
+    </filter>
+    <filter id="card" x="-5%" y="-10%" width="110%" height="120%">
+      <feDropShadow dx="10" dy="12" stdDeviation="14" flood-color="#b8bec8" flood-opacity="0.55"/>
+      <feDropShadow dx="-8" dy="-8" stdDeviation="12" flood-color="#ffffff" flood-opacity="0.9"/>
+    </filter>
+
+    <!-- glossy face of the letters -->
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#fbfbfc"/>
+      <stop offset=".52" stop-color="#f1f3f6"/>
+      <stop offset="1" stop-color="#e9ecf0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1f2937" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx=".5" cy=".5" r=".65">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask"><rect width="1280" height="360" fill="url(#fade)"/></mask>
+
+    <clipPath id="nameClip">
+      <text x="640" y="208" text-anchor="middle" class="sans" font-size="116" font-weight="900" letter-spacing="10">RAIEDITION</text>
+    </clipPath>
+    <clipPath id="cardClip"><rect x="24" y="24" width="1232" height="312" rx="28"/></clipPath>
+  </defs>
+
+  <!-- base -->
+  <rect width="1280" height="360" fill="#eceef2"/>
+  <rect x="24" y="24" width="1232" height="312" rx="28" fill="#f2f3f6" filter="url(#card)"/>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="24" y="24" width="1232" height="312" fill="url(#grid)" mask="url(#gridMask)"/>
+    <rect x="24" y="24" width="1232" height="312" filter="url(#grain)"/>
+    <rect class="scan" x="24" y="0" width="1232" height="40" fill="url(#scanG)"/>
+  </g>
+
+  <!-- header data row -->
+  <g class="mono rise d3" font-size="13" letter-spacing="3" fill="#8b929d">
+    <text x="64" y="72" font-weight="700">RAIEDITION / PROFILE</text>
+    <text x="64" y="92" fill="#aab0b9">ID 362830201 · REV 01</text>
+  </g>
+  <g class="rise d3">
+    <circle class="ring" cx="1078" cy="68" r="5" fill="#22c55e"/>
+    <circle class="pulse" cx="1078" cy="68" r="5" fill="#22c55e"/>
+    <text x="1094" y="73" class="mono" font-size="13" font-weight="700" letter-spacing="3" fill="#8b929d">ONLINE</text>
+  </g>
+  <line x1="64" y1="112" x2="1216" y2="112" stroke="#d5d9e0" stroke-width="1" class="rise d3"/>
+
+  <!-- name: embossed glossy white -->
+  <g class="rise d1">
+    <text x="640" y="208" text-anchor="middle" class="sans" font-size="116" font-weight="900" letter-spacing="10" fill="url(#gloss)" filter="url(#emboss)">RAIEDITION</text>
+    <g clip-path="url(#nameClip)">
+      <rect class="sweep" x="0" y="80" width="180" height="180" fill="url(#shine)"/>
+    </g>
+  </g>
+
+  <!-- subtitle -->
+  <text x="640" y="254" text-anchor="middle" class="sans rise d2" font-size="20" font-weight="800" letter-spacing="9" fill="#f7f8fa" filter="url(#embossSm)">AI AUTOMATION  ·  AGENTS  ·  LLM TOOLING</text>
+
+  <!-- footer data row -->
+  <line x1="64" y1="276" x2="1216" y2="276" stroke="#d5d9e0" stroke-width="1" class="rise d4"/>
+  <g class="mono rise d4" font-size="12" letter-spacing="2.5" fill="#8b929d">
+    <text x="64" y="306" font-weight="700">38.4237° N  27.1428° E</text>
+    <text x="300" y="306" fill="#aab0b9">İZMIR · TR</text>
+  </g>
+
+  <!-- equalizer bars -->
+  <g class="rise d4" fill="#cfd4dc">
+    <rect class="bar" x="560" y="290" width="6" height="22" rx="3" style="animation-delay:0s"/>
+    <rect class="bar" x="574" y="290" width="6" height="22" rx="3" style="animation-delay:-.35s"/>
+    <rect class="bar" x="588" y="290" width="6" height="22" rx="3" style="animation-delay:-.7s"/>
+    <rect class="bar" x="602" y="290" width="6" height="22" rx="3" style="animation-delay:-1.05s"/>
+    <rect class="bar" x="616" y="290" width="6" height="22" rx="3" style="animation-delay:-1.4s"/>
+    <rect class="bar" x="630" y="290" width="6" height="22" rx="3" style="animation-delay:-1.75s"/>
+    <rect class="bar" x="644" y="290" width="6" height="22" rx="3" style="animation-delay:-2.1s"/>
+    <rect class="bar" x="658" y="290" width="6" height="22" rx="3" style="animation-delay:-2.45s"/>
+    <rect class="bar" x="672" y="290" width="6" height="22" rx="3" style="animation-delay:-.2s"/>
+    <rect class="bar" x="686" y="290" width="6" height="22" rx="3" style="animation-delay:-.9s"/>
+    <rect class="bar" x="700" y="290" width="6" height="22" rx="3" style="animation-delay:-1.6s"/>
+    <rect class="bar" x="714" y="290" width="6" height="22" rx="3" style="animation-delay:-2.3s"/>
+  </g>
+
+  <!-- sparkline -->
+  <g class="rise d4">
+    <text x="1216" y="306" text-anchor="end" class="mono" font-size="12" font-weight="700" letter-spacing="2.5" fill="#8b929d">THROUGHPUT</text>
+    <polyline class="spark" points="900,306 922,298 940,302 958,290 978,296 996,284 1016,292 1034,280 1052,288" fill="none" stroke="#9aa1ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
